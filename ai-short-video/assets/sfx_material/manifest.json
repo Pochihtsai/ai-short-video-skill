@@ -1,0 +1,56 @@
+{
+  "paper-rustle": {
+    "file": "paper-rustle.mp3",
+    "duration": 0.45,
+    "material": "紙",
+    "description": "抽出、放下一張紙，文件出現"
+  },
+  "page-turn": {
+    "file": "page-turn.mp3",
+    "duration": 0.7,
+    "material": "紙",
+    "description": "翻頁、換到下一張文件或下一幕"
+  },
+  "pen-write": {
+    "file": "pen-write.mp3",
+    "duration": 1.3,
+    "material": "紙＋筆",
+    "description": "寫字、簽名、清單打勾前的書寫（約 1.3 秒，可以只用前半段）"
+  },
+  "marker-squeak": {
+    "file": "marker-squeak.mp3",
+    "duration": 0.6,
+    "material": "白板筆",
+    "description": "畫重點、劃底線、圈起來"
+  },
+  "stamp": {
+    "file": "stamp.mp3",
+    "duration": 0.5,
+    "material": "印章＋紙",
+    "description": "蓋章、核准、驗收通過"
+  },
+  "glass-tap": {
+    "file": "glass-tap.mp3",
+    "duration": 0.5,
+    "material": "玻璃",
+    "description": "玻璃卡片、螢幕介面輕點、透明面板落定"
+  },
+  "metal-tick": {
+    "file": "metal-tick.mp3",
+    "duration": 0.12,
+    "material": "金屬",
+    "description": "零件卡到位、開關、齒輪咬合"
+  },
+  "wood-knock": {
+    "file": "wood-knock.mp3",
+    "duration": 0.35,
+    "material": "木頭",
+    "description": "東西放到桌上、方塊落地"
+  },
+  "card-slide": {
+    "file": "card-slide.mp3",
+    "duration": 0.5,
+    "material": "紙卡",
+    "description": "卡片滑進來、橫移換場"
+  }
+}

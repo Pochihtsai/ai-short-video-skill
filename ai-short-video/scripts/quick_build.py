@@ -7,6 +7,8 @@
 spec.json 欄位：
   template     "scene"（每個重點一幕畫面，建議）、"stack"（重點往上疊）或 "big"（大字主角）
   orientation  "h"（橫式 1920×1080）或 "v"（直式 1080×1920）
+  center       直式才有：true＝畫面左右置中（不發到 TikTok、Reels、Shorts 時用，例如放簡報、內部播放、LINE 分享）；
+               不填或 false＝平台版，中心線在 x=450，避開右下角的平台按鈕列
   style        "glass"（淺色玻璃）、"paper"（紙本編排）、"dark"（深色）
   music        "smile"、"closeup"、"clouds"、"september"
   title        標題，第 0 格就出現。用 *字* 標強調色，用 | 指定換行（標題、重點、結尾句都可以）
@@ -261,6 +263,7 @@ if spec.get("icon_set", "lucide") not in ICON_SETS:
     die(f"icon_set「{spec['icon_set']}」不在選單裡，只能用：" + "、".join(ICON_SETS))
 SET = load_set(spec.get("icon_set", "lucide"))
 lang = spec.get("lang", "zh")
+DX = 90 if O == "v" and spec.get("center") else 0  # 置中版：整個畫面往右移 90，中心線從 450 移到 540
 TLH = 1.3 if lang == "zh" else 1.2  # 標題行高：中文字是方的，兩行以上要鬆一點才不會黏在一起
 L = LIMITS[(T, O)]
 items = spec["items"]
@@ -439,8 +442,8 @@ if O == "h":
     css_common += """      .cap { left: 360px; width: 1200px; top: 850px; } .cap span { font-size: 48px; max-width: 1200px; }
       .chip { height: 80px; line-height: 80px; border-radius: 40px; font-size: 48px; padding: 0 30px; }\n"""
 else:
-    css_common += """      .cap { left: 120px; width: 660px; top: 1152px; } .cap span { font-size: 46px; max-width: 660px; }
-      .chip { margin: 0 8px 14px; padding: 0 20px; height: 56px; line-height: 56px; border-radius: 28px; font-size: 32px; }\n"""
+    css_common += f"""      .cap {{ left: {120 + DX}px; width: 660px; top: 1152px; }} .cap span {{ font-size: 46px; max-width: 660px; }}
+      .chip {{ margin: 0 8px 14px; padding: 0 20px; height: 56px; line-height: 56px; border-radius: 28px; font-size: 32px; }}\n"""
 
 glows = ""
 if S["glow1"]:
@@ -829,9 +832,11 @@ page = f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
+      <div id="shift" style="position:absolute; inset:0;{f' transform:translateX({DX}px);' if DX else ''}">
       <div id="world">
         {glows}
         {chr(10).join("        " + b for b in body).lstrip()}
+      </div>
       </div>
       <div id="fade"></div>
       <div id="captions">
@@ -856,7 +861,7 @@ page = f"""<!doctype html>
 </html>
 """
 open("index.html", "w", encoding="utf-8").write(page)
-print(f"已產生 index.html：{'橫式' if O == 'h' else '直式'}、模板 {T}、風格 {spec['style']}、{n} 個重點，片長 {TOTAL} 秒")
+print(f"已產生 index.html：{'橫式' if O == 'h' else ('直式置中版' if DX else '直式平台版')}、模板 {T}、風格 {spec['style']}、{n} 個重點，片長 {TOTAL} 秒")
 print(f"配樂 {mname}，data-volume {VOL}；字幕 {len(caps)} 組；音效 {len(sfx)} 個")
 if ts[0] > 4.3:
     print(f"提醒：第一個重點在第 {ts[0]:.1f} 秒才出現。輕量模式要第一句就帶出主題、約 4 秒內進第一個重點，考慮把開場台詞縮短")
