@@ -1,8 +1,14 @@
-"""找可以商用、可以剪進影片的配樂候選。用法：
+"""找可以商用、可以剪進影片的配樂或音效候選。用法：
   python -I find_music.py openverse "英文關鍵字" [最短秒數] [筆數]
   python -I find_music.py mixkit 標籤 [最短秒數] [筆數]
+  python -I find_music.py sfx "英文關鍵字" [最長秒數] [筆數]      ← 音效、環境音（注意第三個參數是「最長」秒數）
 例：python -I find_music.py openverse "upbeat corporate" 35 8
     python -I find_music.py mixkit corporate 35 8
+    python -I find_music.py sfx "paper rustle" 5 8
+    python -I find_music.py sfx "cafe ambience" 60 5
+- sfx：同樣走 Openverse，但搜的是它收錄的 Freesound（大型免費音效庫）真實錄音。Openverse 的「音效」分類是空的
+  （Freesound 的聲音沒有標分類，2026-12-06 實測），所以改成指定 Freesound 來源來搜。授權篩選、排序和 openverse 相同。
+  音檔網址是 Freesound 的試聽版 mp3（不是原始檔），短片音效夠用。下載後複製到專案的 assets/sfx/，data-duration 用 ffprobe 量。
 - Openverse：彙整多個創用 CC 音樂庫的搜尋服務。只列 CC0、公共領域、CC BY、CC BY-SA；
   不用標示的排前面，CC BY-SA（相同方式分享，條款會延伸到整支影片）排最後並標出來。
 - Mixkit：免費可商用、不用標示作者，但不能把原始音檔再散布出去。
@@ -31,8 +37,12 @@ def iso_sec(d):  # PT2M4S → 124
     return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
 
 rows = []
-if src == "openverse":
-    params = {"q": q, "license_type": "commercial,modification", "category": "music", "page_size": 20}  # 未登入最多 20 筆，超過會回 401
+max_sec = None
+if src == "sfx":  # 音效：第三個參數是最長秒數，預設 10 秒
+    max_sec, min_sec = (min_sec or 10), 0
+if src in ("openverse", "sfx"):
+    params = {"q": q, "license_type": "commercial,modification", "page_size": 20}  # 未登入最多 20 筆，超過會回 401
+    params.update({"category": "music"} if src == "openverse" else {"source": "freesound"})
     data = json.loads(get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode(params)))
     rank = {"cc0": 0, "pdm": 0, "by": 1, "by-sa": 2}
     for r in sorted(data.get("results", []), key=lambda r: rank.get(r["license"], 3)):
@@ -59,11 +69,11 @@ elif src == "mixkit":
         try: walk(json.loads(m.group(1)))
         except json.JSONDecodeError: pass
 else:
-    sys.exit("第一個參數要是 openverse 或 mixkit")
+    sys.exit("第一個參數要是 openverse、mixkit 或 sfx")
 
 shown = 0
 for r in rows:
-    if r["sec"] < min_sec:
+    if r["sec"] < min_sec or (max_sec and r["sec"] > max_sec):
         continue
     shown += 1
     print(f'{shown}. {r["title"]}')
@@ -75,4 +85,4 @@ for r in rows:
     if shown >= n:
         break
 if shown == 0:
-    print("沒有找到符合長度的結果：換個關鍵字或標籤，或縮短最短秒數再試")
+    print("沒有找到符合長度的結果：換個關鍵字或標籤，或" + ("放寬最長秒數" if src == "sfx" else "縮短最短秒數") + "再試")

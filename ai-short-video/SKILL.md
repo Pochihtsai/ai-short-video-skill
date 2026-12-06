@@ -15,10 +15,11 @@ description: 用 HyperFrames 做中文或英文的短片，直式（1080×1920�
 - 配音用的 edge-tts（中英文都用它），裝在獨立環境裡：
   - Mac：`~/.venvs/edge-tts/bin/python`
   - Windows：`%USERPROFILE%\.venvs\edge-tts\Scripts\python.exe`
-- 音效庫：`~/.claude/skills/media-use/audio/assets/sfx/`，19 個，Pixabay 授權，免標示
-- 材質音效：本 skill 的 `assets/sfx_material/`，9 個（紙張沙沙、翻頁、寫字、白板筆、蓋章、玻璃輕敲、金屬卡榫、木頭敲擊、卡片滑動），用 `scripts/material_sfx.py` 程式合成，免標示（見「聲音」）
+- 備用音效庫：`~/.claude/skills/media-use/audio/assets/sfx/`，19 個，Pixabay 授權，免標示；各檔音量差很多（impact-bass-1 很大聲），用前先量
+- 常用音效庫（優先用）：本 skill 的 `assets/sfx_library/`，51 個，分換場、元素出現、強調、提示、材質、科技、環境音七類，用 Earshot 產生，免標示作者（見「聲音」）
+- Earshot（開源音效工具，含聽音功能）：一般電腦不用裝；skill 附的常用音效庫就是用它預先做好的。有裝聽音功能的電腦才用「聲音」的「Earshot 聽音」，沒有就跳過
 - 配音回聽檢查：`scripts/voice_check.py`，在本機用語音辨識把配音轉回文字比對台詞。需要 Mac 加上另外安裝的 mlx_whisper 和 opencc；沒有就會自動略過，改成自己把配音完整聽一次（見「製作」）
-- 配樂：不附音樂檔，每次依內容用 `scripts/find_music.py` 到 Mixkit、Openverse 找（見「聲音」）
+- 配樂：不附音樂檔，每次依內容用 `scripts/find_music.py` 到 Mixkit、Openverse 找（見「聲音」）；真實錄音的音效和環境音也用它的 `sfx` 模式找
 - 人物：Open Peeps 手繪人物零件在 `references/peeps/`（CC0），用 `scripts/peep.py` 組（見「人物」）
 - 本 skill 的腳本在 `scripts/`，Mac、Windows 都能跑（Mac 用 `python3`，Windows 用 `python`）
 
@@ -386,7 +387,7 @@ description: 用 HyperFrames 做中文或英文的短片，直式（1080×1920�
 - 不能對 `letterSpacing` 做動畫，check 會報錯；改用位移加淡入
 - 被 GSAP 動到的元素不能另外寫 CSS transform
 - 重複動畫要寫有限次數的 repeat，不能寫 `repeat:-1`
-- 每個音效 `<audio>` 都要寫 `data-duration`（長度看音效庫 `~/.claude/skills/media-use/audio/assets/sfx/manifest.json`，或用 ffprobe 量；複製到專案的音效沒有附這個檔），否則會被當成一路播到片尾
+- 每個音效 `<audio>` 都要寫 `data-duration`（長度看 `assets/sfx_library/manifest.json` 或 `~/.claude/skills/media-use/audio/assets/sfx/manifest.json`，其他來源用 ffprobe 量；複製到專案的音效沒有附這個檔），否則會被當成一路播到片尾
 - 用 `npx hyperframes check --json 2>&1 | python3 scripts/check_summary.py` 看結果（Windows 把 `python3` 換成 `python`），要做到 ok，而且沒有 outside_safe_zone（直式置中版的 TikTok right edge 除外，見「版面」）
 - **對比不能只看 check**：它不會算整塊變淡（2026-11-24 實測畫面只有 2.49 仍判通過），白字疊在 SVG 圖形上又會拿錯底色。對比用 `scripts/contrast_px.py` 從實際畫面量（見「自檢」），check 報的 contrast 問題拿它複核，量出來有 3 以上就不用改
 - 背景柔光故意超出畫面時會出現 container_overflow 警告，可以忽略
@@ -433,7 +434,24 @@ description: 用 HyperFrames 做中文或英文的短片，直式（1080×1920�
   - `data-volume` 每首都要算，不要套固定值：`python -I scripts/music_volume.py assets/audio/voice.mp3 assets/audio/words.json assets/bgm/bgm.mp3`（路徑照專案實際位置）。2026-11-18 升降桌片的 Digital Clouds 算出 0.21，舊的固定值 0.45 會讓空檔的音樂只比配音低約 9 dB
   - 目標是配音空檔的音樂比配音低 14–19 dB；低到 -40 dB 就幾乎聽不到了。`music_volume.py` 依平均值算，個別空檔超出範圍時會逐一列出：差太多（音樂太小聲）多半是曲子那段比較輕，可以接受；差太少（音樂太大聲）要換起點或降一點音量。換起點的做法：用 `prep_music.py` 從幾個不同秒數各剪一份，各跑一次 `music_volume.py`，選沒有被列出「太大聲」的那個
   - 輸出後用 `python -I scripts/audio_levels.py <影片> words.json <空檔起點:長度>...` 複查。要給 words.json：沒給時配音段固定量 5–7 秒，這兩秒裡有停頓就會量得太小聲（升降桌片少算約 3 dB，誤以為音樂太大聲而多重新輸出一次）。挑空檔要避開音效的時間點（長音效的尾巴會延續好幾秒，也要避開），而且從前一個字的結束時間再往後 0.1 秒起算（words.json 的字尾比實際聲音早約 0.05–0.1 秒，太早起算會把字尾量進去，誤判音樂太大聲）。旁白和音效重疊時，腳本印的「配音段」會把音效一起量進去而偏大聲（2026-11-23 雪崩片多算約 4 dB，看起來像音樂太小聲）；這時改用 ffmpeg 的 volumedetect 量一段沒有音效的旁白當基準，再和空檔比
-- **音效**：初稿就配上。從音效庫複製到專案的 `assets/sfx/`，音量 0.3–0.5，在換場、元素出現、強調的地方用，數量依畫面需要，不必湊數，也不要多到蓋過配音。0.3–0.5 只適用本身不大聲的音效：impact-bass-1 平均約 -4 dB，用 0.45 會比旁白大聲約 7 dB（2026-11-23 雪崩片因此多輸出一次）。和旁白重疊的音效，輸出前先用 volumedetect 量音效檔，算出乘上音量後比旁白低幾 dB，低音撞擊類用 0.15–0.2，或移到旁白的空檔。開了導演原則進階款時，聲音要配材質：紙張、寫字、蓋章、玻璃、金屬、木頭這類材質聲用本 skill 的 `assets/sfx_material/`，`manifest.json` 寫了每個檔的長度（複製到專案時照填 `data-duration`）、材質和用途。這 9 個是 2026-12-05 改寫 Lemo-Opuscar 的程式合成的（MIT 授權，說明在同資料夾的 `CREDITS.md`），影片裡不必標示。峰值都在 -3 dBFS，音量照上面的 0.3–0.5 起算；蓋章和木頭敲擊以低頻為主，和旁白重疊時照低音撞擊類處理。寫字聲約 1.3 秒，只要短筆畫時在 `<audio>` 寫較短的 `data-duration` 截掉後段。還是沒有合適的材質聲（例如倒水），先用最接近的，交件時說明
+- **音效**：初稿就配上，在換場、元素出現、強調的地方用，數量依畫面需要，不必湊數，也不要多到蓋過配音。依序從這三個地方找：
+  1. **常用音效庫** `assets/sfx_library/`（2026-12-06 起優先用）：51 個，用 Earshot（開源的音效工具，MIT 授權）產生，寫實的聲音是它從公共領域錄音學來的，影片裡不必標示作者。`manifest.json` 每一筆有：長度（`duration`，照填 `data-duration`）、最響那一刻在第幾秒（`peak`）、響度、分類和用途。用法：
+     - 複製到專案的 `assets/sfx/`
+     - 要和畫面動作對齊時，`data-start` 填「動作時間 − peak」。咻聲、上升音、低音下沉的 peak 都不在開頭（例如 sub-drop 在 0.45 秒），不扣會慢半拍
+     - 音量：響度都在 -14 到 -22 LUFS（旁白約 -19），`data-volume` 從 0.3 起算，約比旁白低 5 dB（換算值，沒有實際聽過）；和旁白重疊時用 0.2；環境音（room-quiet、cafe-busy、rain-window，可循環）鋪背景用 0.15–0.25，要蓋滿一段時用 `<audio>` 的循環播放或重複放幾個
+     - 寫字、白板筆、打字這類長音效，只要一小段時寫較短的 `data-duration` 截掉後段
+     - 要增減音效時，改 `scripts/make_sfx_library.py` 的清單再跑（需要 Earshot，只有維護 skill 的人需要）
+  2. **備用音效庫** `~/.claude/skills/media-use/audio/assets/sfx/`：19 個，各檔音量差很多，用前先用 volumedetect 量：impact-bass-1 平均約 -4 dB，用 0.45 會比旁白大聲約 7 dB（2026-11-23 雪崩片因此多輸出一次），低音撞擊類用 0.15–0.2，或移到旁白的空檔
+  3. **Openverse 真實錄音**：前兩個都沒有的聲音（例如倒水、寺廟鐘聲、夜市人聲），用 `python -I scripts/find_music.py sfx "英文關鍵字" [最長秒數] [筆數]` 從 Openverse 收錄的 Freesound 錄音找（2026-12-06 加）：只列可商用、可改作的授權，CC0 排前面不用標示，CC BY 要把印出的標示文字放進影片說明欄；下載到 `assets/sfx/`，`data-duration` 和音量用 ffprobe、volumedetect 量。只能靠標題挑，交件時說明是照標題選的、沒有實際聽過。這台電腦有 Earshot 聽音功能時（見下一點），下載後先確認
+  開了導演原則進階款時，聲音要配材質（紙、筆、印章、玻璃、金屬、木頭在常用音效庫的「材質」類）。三個地方都找不到才用最接近的，交件時說明
+- **Earshot 聽音（選用，只有裝了的電腦才做）**：目的是補上 Claude 聽不到聲音的缺口（2026-12-06 加）。先用 `earshot doctor`（找不到這個指令就當作沒裝）看 extras 的 listen 是不是 true；沒裝就整段跳過，不要叫使用者安裝（完整版約 2 GB）。每次執行要先載入模型約 20 秒，一次要查很多個時寫成一支 Python 程式用 `from earshot import api` 一起跑
+  - 確認下載的音效是不是對的：`earshot match <檔案> "<想要的聲音，英文>" --alts "<容易混淆的聲音>" ...`。strong、plausible 才用，weak 再找一個比較，no match 就換一個。2026-12-06 實測：標題 Paper Rustle 的錄音對「翻紙」判 strong；咖啡店錄音對「翻紙」判 no match，並說出它像熱鬧的咖啡店
+  - 檢查成品音軌（自檢第 5 點之後做）：`earshot timeline renders/<檔名>.mp4 --video renders/<檔名>.mp4`。看三件事：
+    1. 有沒有預期外的空檔（GAP），停頓是不是放在你想要的地方
+    2. 每個音效的時間點附近有沒有偵測到事件，比旁白或配樂高出幾 dB（over bed）；排了音效卻找不到事件的地方，多半是被蓋掉或太小聲，回去聽那一段
+    3. 有給 `--video` 時，看音效和畫面剪接點的對齊（sync 欄）
+  - 它說「這是什麼聲音」的標籤只能當參考：短的介面音效和混在音樂裡的聲音常認錯（2026-12-06 雪崩片的音效多半被標成 chat message pop）。時間、響度、空檔是量測值，可以信
+  - 不用它的 `llm` 指令：那會把聲音上傳到 Google Gemini
 
 ## 自檢
 

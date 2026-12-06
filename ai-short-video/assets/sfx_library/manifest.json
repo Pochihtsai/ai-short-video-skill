@@ -1,0 +1,461 @@
+{
+  "swoosh-in": {
+    "file": "swoosh-in.mp3",
+    "duration": 0.42,
+    "peak": 0.14,
+    "lufs": -14.0,
+    "category": "換場",
+    "description": "咻一聲進來後停住：下一幕、卡片進場",
+    "earshot_id": "swoosh/in"
+  },
+  "swoosh-out": {
+    "file": "swoosh-out.mp3",
+    "duration": 0.61,
+    "peak": 0.03,
+    "lufs": -14.0,
+    "category": "換場",
+    "description": "咻一聲離開：上一幕退場",
+    "earshot_id": "swoosh/out"
+  },
+  "whoosh-soft": {
+    "file": "whoosh-soft.mp3",
+    "duration": 0.38,
+    "peak": 0.26,
+    "lufs": -15.0,
+    "category": "換場",
+    "description": "短而輕的咻聲：一般換場",
+    "earshot_id": "whoosh/soft"
+  },
+  "whoosh-fast": {
+    "file": "whoosh-fast.mp3",
+    "duration": 0.24,
+    "peak": 0.04,
+    "lufs": -16.0,
+    "category": "換場",
+    "description": "快而清脆的咻聲：快速切換、元素飛過",
+    "earshot_id": "whoosh/fast"
+  },
+  "whoosh-big": {
+    "file": "whoosh-big.mp3",
+    "duration": 0.73,
+    "peak": 0.37,
+    "lufs": -14.0,
+    "category": "換場",
+    "description": "低沉厚實的咻聲：重要段落開始",
+    "earshot_id": "pro_whoosh_big/swell"
+  },
+  "slide-panel": {
+    "file": "slide-panel.mp3",
+    "duration": 0.56,
+    "peak": 0.15,
+    "lufs": -14.0,
+    "category": "換場",
+    "description": "面板滑進來輕輕停住：側邊欄、面板、橫移換場",
+    "earshot_id": "slide/panel"
+  },
+  "reverse-swell": {
+    "file": "reverse-swell.mp3",
+    "duration": 0.65,
+    "peak": 0.32,
+    "lufs": -14.0,
+    "category": "換場",
+    "description": "反向鈸聲漸強：轉折前的吸氣",
+    "earshot_id": "reverse_swell/short"
+  },
+  "pop-round": {
+    "file": "pop-round.mp3",
+    "duration": 0.17,
+    "peak": 0.01,
+    "lufs": -18.0,
+    "category": "元素出現",
+    "description": "圓潤的低音輕彈：圖示、卡片出現",
+    "earshot_id": "pro_pop_in/round"
+  },
+  "pop-airy": {
+    "file": "pop-airy.mp3",
+    "duration": 0.17,
+    "peak": 0.01,
+    "lufs": -18.0,
+    "category": "元素出現",
+    "description": "帶空氣感的輕彈：小元素出現",
+    "earshot_id": "pro_pop_in/airy"
+  },
+  "pop-soft": {
+    "file": "pop-soft.mp3",
+    "duration": 0.18,
+    "peak": 0.04,
+    "lufs": -14.0,
+    "category": "元素出現",
+    "description": "柔和的泡泡聲：清單項目依序出現",
+    "earshot_id": "ui_pop/soft"
+  },
+  "thump-appear": {
+    "file": "thump-appear.mp3",
+    "duration": 0.06,
+    "peak": 0.01,
+    "lufs": -19.0,
+    "category": "元素出現",
+    "description": "很短的低音悶響：方塊落定、數字出現",
+    "earshot_id": "thump/appear"
+  },
+  "tick-soft": {
+    "file": "tick-soft.mp3",
+    "duration": 0.04,
+    "peak": 0.0,
+    "lufs": -18.0,
+    "category": "元素出現",
+    "description": "極短的乾淨點擊：逐字、逐項出現",
+    "earshot_id": "tick/soft"
+  },
+  "click-glass": {
+    "file": "click-glass.mp3",
+    "duration": 0.05,
+    "peak": 0.0,
+    "lufs": -18.0,
+    "category": "元素出現",
+    "description": "清脆的數位點擊：介面操作、游標點下",
+    "earshot_id": "pro_click/glass"
+  },
+  "click-soft": {
+    "file": "click-soft.mp3",
+    "duration": 0.09,
+    "peak": 0.0,
+    "lufs": -19.0,
+    "category": "元素出現",
+    "description": "乾淨明亮的介面點擊：按鈕、勾選",
+    "earshot_id": "click/soft"
+  },
+  "impact-short": {
+    "file": "impact-short.mp3",
+    "duration": 0.67,
+    "peak": 0.09,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "短的低音撞擊加餘響：重點、數字落定",
+    "earshot_id": "pro_impact/short"
+  },
+  "hit-punch": {
+    "file": "hit-punch.mp3",
+    "duration": 0.28,
+    "peak": 0.06,
+    "lufs": -15.0,
+    "category": "強調",
+    "description": "短促的重低音打擊：剪接點、節拍重音",
+    "earshot_id": "cut_hit/punch"
+  },
+  "sub-drop": {
+    "file": "sub-drop.mp3",
+    "duration": 1.47,
+    "peak": 0.45,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "低音往下沉：揭曉、停頓後的第一聲",
+    "earshot_id": "pro_sub_drop/soft"
+  },
+  "riser-short": {
+    "file": "riser-short.mp3",
+    "duration": 0.64,
+    "peak": 0.31,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "短的上升音：揭曉前的鋪陳（約 0.6 秒）",
+    "earshot_id": "riser/snatch"
+  },
+  "riser-build": {
+    "file": "riser-build.mp3",
+    "duration": 1.7,
+    "peak": 1.16,
+    "lufs": -20.0,
+    "category": "強調",
+    "description": "上升音推向高點：招牌時刻前的鋪陳（約 1.7 秒）",
+    "earshot_id": "riser/build"
+  },
+  "shine-glint": {
+    "file": "shine-glint.mp3",
+    "duration": 1.1,
+    "peak": 0.02,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "短而亮的閃光聲：關鍵字亮起、圖示發光",
+    "earshot_id": "shine/glint"
+  },
+  "sparkle-burst": {
+    "file": "sparkle-burst.mp3",
+    "duration": 0.69,
+    "peak": 0.03,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "一小陣閃亮聲：完成、獎勵、驚喜",
+    "earshot_id": "sparkle/burst"
+  },
+  "logo-sting": {
+    "file": "logo-sting.mp3",
+    "duration": 1.86,
+    "peak": 0.29,
+    "lufs": -14.0,
+    "category": "強調",
+    "description": "咻聲接一聲帶亮光的落定：片頭標題、片尾標誌",
+    "earshot_id": "logo_sting/soft_bloom"
+  },
+  "success-rise": {
+    "file": "success-rise.mp3",
+    "duration": 1.83,
+    "peak": 0.2,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "三個上升的短音：成功、完成",
+    "earshot_id": "success/rise"
+  },
+  "success-done": {
+    "file": "success-done.mp3",
+    "duration": 2.07,
+    "peak": 0.04,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "一個清亮的音加高八度：確認、打勾",
+    "earshot_id": "success/done"
+  },
+  "error-fall": {
+    "file": "error-fall.mp3",
+    "duration": 0.52,
+    "peak": 0.08,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "兩個往下的低音：錯誤、錯的做法",
+    "earshot_id": "error/fall"
+  },
+  "notify-single": {
+    "file": "notify-single.mp3",
+    "duration": 1.3,
+    "peak": 0.02,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "一個清亮的鈴音：通知、提醒",
+    "earshot_id": "notify/single"
+  },
+  "countdown-beep": {
+    "file": "countdown-beep.mp3",
+    "duration": 0.38,
+    "peak": 0.03,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "短的電子嗶聲：倒數每一秒",
+    "earshot_id": "countdown/beep"
+  },
+  "countdown-go": {
+    "file": "countdown-go.mp3",
+    "duration": 0.87,
+    "peak": 0.01,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "較長較高的電子音：倒數結束、開始",
+    "earshot_id": "countdown/go"
+  },
+  "fanfare": {
+    "file": "fanfare.mp3",
+    "duration": 2.62,
+    "peak": 0.31,
+    "lufs": -14.0,
+    "category": "提示",
+    "description": "四個上升音停在高音：達成目標、升級",
+    "earshot_id": "level_up/fanfare"
+  },
+  "paper-slide": {
+    "file": "paper-slide.mp3",
+    "duration": 0.32,
+    "peak": 0.24,
+    "lufs": -15.0,
+    "category": "材質",
+    "description": "一張紙在桌上滑過：文件出現、抽出一張紙",
+    "earshot_id": "slide/paper"
+  },
+  "paper-page": {
+    "file": "paper-page.mp3",
+    "duration": 0.5,
+    "peak": 0.19,
+    "lufs": -14.0,
+    "category": "材質",
+    "description": "翻一頁書：換到下一張文件",
+    "earshot_id": "paper/page"
+  },
+  "page-flick": {
+    "file": "page-flick.mp3",
+    "duration": 0.54,
+    "peak": 0.34,
+    "lufs": -15.0,
+    "category": "材質",
+    "description": "快速翻頁加一聲輕響：下一步、下一頁",
+    "earshot_id": "next/page"
+  },
+  "pencil-write": {
+    "file": "pencil-write.mp3",
+    "duration": 1.76,
+    "peak": 1.43,
+    "lufs": -19.0,
+    "category": "材質",
+    "description": "鉛筆寫字：寫字、簽名、清單打勾前的書寫",
+    "earshot_id": "pencil/write"
+  },
+  "marker-write": {
+    "file": "marker-write.mp3",
+    "duration": 2.44,
+    "peak": 1.4,
+    "lufs": -18.0,
+    "category": "材質",
+    "description": "白板筆書寫，帶吱聲：畫重點、劃底線、圈起來",
+    "earshot_id": "marker/whiteboard"
+  },
+  "stamp": {
+    "file": "stamp.mp3",
+    "duration": 0.37,
+    "peak": 0.01,
+    "lufs": -19.0,
+    "category": "材質",
+    "description": "蓋章：核准、驗收通過",
+    "earshot_id": "stamp/press"
+  },
+  "stapler": {
+    "file": "stapler.mp3",
+    "duration": 0.39,
+    "peak": 0.05,
+    "lufs": -17.0,
+    "category": "材質",
+    "description": "釘書機：文件裝訂、定案",
+    "earshot_id": "stapler/press"
+  },
+  "pen-click": {
+    "file": "pen-click.mp3",
+    "duration": 0.2,
+    "peak": 0.0,
+    "lufs": -17.0,
+    "category": "材質",
+    "description": "原子筆按一下：開始寫、準備動手",
+    "earshot_id": "pen/click"
+  },
+  "card-deal": {
+    "file": "card-deal.mp3",
+    "duration": 0.42,
+    "peak": 0.15,
+    "lufs": -16.0,
+    "category": "材質",
+    "description": "發一張牌到桌上：卡片落定、選項出現",
+    "earshot_id": "paper/card"
+  },
+  "book-place": {
+    "file": "book-place.mp3",
+    "duration": 0.33,
+    "peak": 0.07,
+    "lufs": -18.0,
+    "category": "材質",
+    "description": "書放到桌上：資料到位、段落結束",
+    "earshot_id": "book/place"
+  },
+  "glass-tap": {
+    "file": "glass-tap.mp3",
+    "duration": 0.37,
+    "peak": 0.1,
+    "lufs": -14.0,
+    "category": "材質",
+    "description": "指尖輕敲玻璃：玻璃卡片、透明面板",
+    "earshot_id": "glass/tap"
+  },
+  "metal-tick": {
+    "file": "metal-tick.mp3",
+    "duration": 0.44,
+    "peak": 0.0,
+    "lufs": -14.0,
+    "category": "材質",
+    "description": "金屬小敲擊：零件卡到位、開關",
+    "earshot_id": "tick/metal"
+  },
+  "wood-place": {
+    "file": "wood-place.mp3",
+    "duration": 0.87,
+    "peak": 0.05,
+    "lufs": -15.0,
+    "category": "材質",
+    "description": "小東西放到木桌上：物件放下",
+    "earshot_id": "key/table"
+  },
+  "wood-knock": {
+    "file": "wood-knock.mp3",
+    "duration": 0.31,
+    "peak": 0.02,
+    "lufs": -15.0,
+    "category": "材質",
+    "description": "指節敲木桌：提醒注意、敲門",
+    "earshot_id": "knock/table"
+  },
+  "typing-run": {
+    "file": "typing-run.mp3",
+    "duration": 1.69,
+    "peak": 1.56,
+    "lufs": -20.0,
+    "category": "科技",
+    "description": "一串輕快的打字聲：打字效果的標題",
+    "earshot_id": "pro_typing_run/soft"
+  },
+  "key-press": {
+    "file": "key-press.mp3",
+    "duration": 0.15,
+    "peak": 0.01,
+    "lufs": -20.0,
+    "category": "科技",
+    "description": "按一下鍵盤：單一按鍵、輸入",
+    "earshot_id": "typing_key/light"
+  },
+  "mouse-click": {
+    "file": "mouse-click.mp3",
+    "duration": 0.36,
+    "peak": 0.14,
+    "lufs": -19.0,
+    "category": "科技",
+    "description": "滑鼠按一下：點選畫面上的東西",
+    "earshot_id": "click/mouse"
+  },
+  "camera-shutter": {
+    "file": "camera-shutter.mp3",
+    "duration": 0.75,
+    "peak": 0.51,
+    "lufs": -14.0,
+    "category": "科技",
+    "description": "相機快門：截圖、定格、拍照",
+    "earshot_id": "camera/shutter"
+  },
+  "clock-tick": {
+    "file": "clock-tick.mp3",
+    "duration": 0.16,
+    "peak": 0.0,
+    "lufs": -17.0,
+    "category": "科技",
+    "description": "時鐘滴答一聲：時間、等待",
+    "earshot_id": "clock/tick"
+  },
+  "room-quiet": {
+    "file": "room-quiet.mp3",
+    "duration": 20.0,
+    "peak": 12.62,
+    "lufs": -22.0,
+    "category": "環境音",
+    "description": "安靜的室內空氣聲：讓沒有配樂的段落不會死寂（約 20 秒，可循環）",
+    "earshot_id": "room_tone/quiet"
+  },
+  "cafe-busy": {
+    "file": "cafe-busy.mp3",
+    "duration": 20.0,
+    "peak": 10.21,
+    "lufs": -22.0,
+    "category": "環境音",
+    "description": "熱鬧的餐廳人聲和碗盤聲：辦公、生活情境（約 20 秒，可循環）",
+    "earshot_id": "cafe/busy"
+  },
+  "rain-window": {
+    "file": "rain-window.mp3",
+    "duration": 12.0,
+    "peak": 8.02,
+    "lufs": -22.0,
+    "category": "環境音",
+    "description": "雨打在窗上：安靜、思考的情境（約 12 秒，可循環）",
+    "earshot_id": "rain/window"
+  }
+}
